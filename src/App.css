@@ -1,0 +1,373 @@
+/* ─── Layout principal ──────────────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+}
+
+.header-logo {
+  width: 36px;
+  height: 36px;
+  background: var(--green-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.header-subtitle {
+  font-size: 12px;
+  color: var(--ink-4);
+  font-weight: 300;
+}
+
+/* ─── Main content ──────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.layout-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-column {
+    order: -1;
+  }
+  .app-main {
+    padding: 1rem;
+  }
+}
+
+/* ─── Formulário — seções ────────────────────────────────────────────────── */
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+
+.form-section:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.form-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.section-icon {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+
+.form-section-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ─── Campos de entrada ─────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.field-hint {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-weight: 300;
+  margin-top: -2px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input {
+  width: 100%;
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  -moz-appearance: textfield;
+}
+
+.field-input:hover {
+  border-color: var(--green-mid);
+  background: var(--white);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+.field-input.has-prefix { padding-left: 34px; }
+.field-input.has-suffix { padding-right: 34px; }
+
+.input-affix {
+  position: absolute;
+  font-size: 12px;
+  color: var(--ink-4);
+  font-family: var(--font-sans);
+  pointer-events: none;
+  user-select: none;
+}
+
+.input-affix.prefix { left: 11px; }
+.input-affix.suffix { right: 11px; }
+
+/* ─── Painel de resumo ──────────────────────────────────────────────────── */
+.summary-column {
+  position: sticky;
+  top: 76px;
+}
+
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.summary-block {
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-block-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 6px;
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.summary-row.muted .summary-label,
+.summary-row.muted .summary-value {
+  color: var(--ink-4);
+  font-size: 12.5px;
+}
+
+.summary-row.bold .summary-label {
+  font-weight: 500;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.summary-row.bold .summary-value {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.summary-label {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.summary-value {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* ─── Card de lucro ─────────────────────────────────────────────────────── */
+.profit-card {
+  background: var(--green-light);
+  border-top: 1px solid var(--green-border);
+  border-bottom: 1px solid var(--green-border);
+  padding: 16px 18px;
+}
+
+.profit-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profit-pct {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--green-mid);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.profit-value {
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--green-dark);
+  font-family: var(--font-mono);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.profit-sub {
+  font-size: 11.5px;
+  color: var(--green-mid);
+  margin-top: 5px;
+  font-weight: 300;
+}
+
+/* ─── Card total ────────────────────────────────────────────────────────── */
+.total-card {
+  background: var(--green-dark);
+  padding: 16px 18px;
+}
+
+.total-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.55);
+  font-size: 11.5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.total-value {
+  font-size: 26px;
+  font-weight: 300;
+  color: #fff;
+  font-family: var(--font-mono);
+  letter-spacing: -0.5px;
+}
+
+/* ─── Rodapé do painel ──────────────────────────────────────────────────── */
+.summary-footer {
+  font-size: 11px;
+  color: var(--ink-4);
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 300;
+}
+
+/* ─── Footer da página ──────────────────────────────────────────────────── */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-4);
+  font-weight: 300;
+  background: var(--white);
+}
