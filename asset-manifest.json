@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/roupas-precificador/static/css/main.71617424.css",
+    "main.js": "/roupas-precificador/static/js/main.11e1e761.js",
+    "index.html": "/roupas-precificador/index.html",
+    "main.71617424.css.map": "/roupas-precificador/static/css/main.71617424.css.map",
+    "main.11e1e761.js.map": "/roupas-precificador/static/js/main.11e1e761.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.71617424.css",
+    "static/js/main.11e1e761.js"
+  ]
+}
